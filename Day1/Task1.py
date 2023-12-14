@@ -41,5 +41,4 @@ réponse=0
 for i in range(taille):
     réponse=réponse+int(matrice[i])
 
-print(matrice)
 print(réponse)

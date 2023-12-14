@@ -2,14 +2,31 @@ with open("code.txt", "r") as fichier:
     lignes= fichier.readlines()
     taille= len(lignes)
 
-list=[]
+liste=[]
+
+def change_chiffre(chiffre,lignes,i,a):
+        lignes[i] = list(lignes[i]) 
+        lignes[i][a] = chiffre  
+        lignes[i] = ''.join(lignes[i])
+
+def cherche_lettre(chiffre,lettres,lignes,i):
+    if lignes[i].find(lettres)!=-1:
+        a=lignes[i].find(lettres)+1
+        change_chiffre(chiffre,lignes,i,a)
+
 
 for i in range(taille):
-    if lignes[i].find("four")!=-1:
-        a=lignes[i].find("four")
-        lignes[i][a]="4"
-    print(lignes[i])
-       
+    for j in range(len(lignes[i])):
+        cherche_lettre("0","zero",lignes,i)
+        cherche_lettre("1","one",lignes,i)
+        cherche_lettre("2","two",lignes,i)
+        cherche_lettre("3","three",lignes,i)
+        cherche_lettre("4","four",lignes,i)
+        cherche_lettre("5","five",lignes,i)
+        cherche_lettre("6","six",lignes,i)
+        cherche_lettre("7","seven",lignes,i)
+        cherche_lettre("8","eight",lignes,i)
+        cherche_lettre("9","nine",lignes,i)
 
 for i in range(taille):
     ligne=[]
@@ -36,12 +53,12 @@ for i in range(taille):
                 ligne.append(8)
             case "9":
                 ligne.append(9)
-    list.append(ligne)
+    liste.append(ligne)
 
 
 matrice=[]
 for i in range(taille):
-     nombre=str(list[i][0])+str(list[i][-1])
+     nombre=str(liste[i][0])+str(liste[i][-1])
      matrice.append(nombre)
 
 réponse=0
