@@ -34,18 +34,25 @@ lettres_box=[[] for _ in range(256)]
 
 for i in range(taille):
     if lettres[i] in lettres_box[ascii(lettres[i])]:
-        position=lettres_box[ascii(lettres[i])].index(lettres[i])
-        nombre_box[ascii(lettres[i])].pop(position)
-        lettres_box[ascii(lettres[i])].pop(position)
-    if symboles[i] == "=":
+        if symboles[i] == "=":
+            position=lettres_box[ascii(lettres[i])].index(lettres[i])
+            nombre_box[ascii(lettres[i])][position]=nombres[i] 
+        else:
+            position=lettres_box[ascii(lettres[i])].index(lettres[i])
+            nombre_box[ascii(lettres[i])].pop(position)
+            lettres_box[ascii(lettres[i])].pop(position)
+    elif symboles[i] == "=":
         nombre_box[ascii(lettres[i])].append(nombres[i])
         lettres_box[ascii(lettres[i])].append(lettres[i])
 
+calcul=[]
 
 réponse=0
 for i in range(len(nombre_box)):
     for j in range(len(nombre_box[i])):
-        réponse=réponse+int(nombre_box[i][j])
+        calcul.append((i+1)*(j+1)*int(nombre_box[i][j]))
 
-print(nombre_box)
+for i in range(len(calcul)):
+    réponse=réponse+int(calcul[i])
+
 print(réponse)
