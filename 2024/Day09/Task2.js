@@ -1,4 +1,5 @@
 const fs = require("fs");
+const { performance } = require("perf_hooks");
 
 const input = fs.readFileSync("input.txt", "utf8").trim();
 
@@ -23,34 +24,58 @@ for (let i = 0; i < Math.floor(input.length / 2) + 1; i++) {
   }
 }
 
-let minus = 0;
-
-let checksum = [];
-
-let length = filesystem.length;
-
-const dotCount = filesystem.filter((char) => char === ".").length;
-
-const lengthNumber = filesystem.length - dotCount;
-for (let h = 0; h < lengthNumber; h++) {
-  if (filesystem[h] == ".") {
-    minus++;
-    while (filesystem[filesystem.length - minus] == ".") {
-      minus++;
-      length -= 1;
+const checkpoint = (j, nombre, meltingpot) => {
+  let pointnumber = 0;
+  for (let i = 0; i < j; i++) {
+    if (meltingpot[i] === ".") {
+      pointnumber++;
+      if (pointnumber === nombre) {
+        return i - nombre + 1;
+      }
+    } else {
+      pointnumber = 0;
     }
-    length -= 1;
-    checksum.push(filesystem[filesystem.length - minus]);
+  }
+  return 0;
+};
+
+let meltingpot = [...filesystem];
+let nombreid = 1;
+for (let i = meltingpot.length - 1; i > 0; i--) {
+  if (meltingpot[i] === ".") {
+    nombreid = 1;
   } else {
-    checksum.push(filesystem[h]);
+    if (meltingpot[i] === meltingpot[i - 1]) {
+      nombreid++;
+    } else {
+      const position = checkpoint(i, nombreid, meltingpot);
+      if (position !== 0) {
+        for (let j = 0; j < nombreid; j++) {
+          meltingpot[j + position] = meltingpot[i];
+          meltingpot[i + nombreid - j - 1] = ".";
+        }
+      }
+      nombreid = 1;
+    }
   }
 }
 
-let reponse = 0;
-for (let k = 0; k < checksum.length; k++) {
-  reponse += checksum[k] * k;
-};
+checksum = 0;
 
-console.log(filesystem);
-// console.log(checksum);
-// console.log(reponse);
+for (let i = 0; i < meltingpot.length; i++) {
+  if (meltingpot[i] === ".") {
+  } else checksum += meltingpot[i] * i;
+}
+
+// console.log(meltingpot);
+// console.log(filesystem);
+console.log(checksum);
+const start = performance.now();
+
+// Your existing code here
+
+const end = performance.now();
+const executionTime = end - start;
+
+console.log(`Checksum: ${checksum}`);
+console.log(`Execution time: ${executionTime} milliseconds`);
