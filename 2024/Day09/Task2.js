@@ -70,12 +70,3 @@ for (let i = 0; i < meltingpot.length; i++) {
 // console.log(meltingpot);
 // console.log(filesystem);
 console.log(checksum);
-const start = performance.now();
-
-// Your existing code here
-
-const end = performance.now();
-const executionTime = end - start;
-
-console.log(`Checksum: ${checksum}`);
-console.log(`Execution time: ${executionTime} milliseconds`);
