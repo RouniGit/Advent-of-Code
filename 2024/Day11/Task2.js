@@ -1,43 +1,37 @@
 const fs = require("fs");
+const input = fs.readFileSync("input.txt", "utf-8").trim().split(" ").map(Number);
 
-let input = fs.readFileSync("input.txt", "utf8").trim().split(" ").map(Number);
+const memory = {};
 
-const getNewInput = (string) => {
-  const mid = Math.floor(string.length / 2);
-  const left = parseInt(string.substring(0, mid), 10);
-  const right = parseInt(string.substring(mid), 10);
-  return [left, right];
-};
+function solve(stone, blinks) {
+  if (blinks === 0) {
+    return 1;
+  } else if (memory.hasOwnProperty(`${stone},${blinks}`)) {
+    return memory[`${stone},${blinks}`];
+  } else if (stone === 0) {
+    const val = solve(1, blinks - 1);
+    memory[`${stone},${blinks}`] = val;
+    return val;
+  } else {
+    const strStone = stone.toString();
+    let val;
 
-const processInput = (input, iterations) => {
-  let currentInput = input;
-  let lengthLignes = currentInput.length;
-
-  for (let j = 1; j <= iterations; j++) {
-    const newIntput = [];
-
-    for (let i = 0; i < lengthLignes; i++) {
-      const value = currentInput[i];
-      if (value === 0) {
-        newIntput.push(1);
-      } else if (value.toString().length % 2 === 0) {
-        const [x, y] = getNewInput(value.toString());
-        newIntput.push(x, y);
-      } else {
-        newIntput.push(value * 2024);
-      }
+    if (strStone.length % 2 === 0) {
+      const mid = strStone.length / 2;
+      const left = parseInt(strStone.slice(0, mid), 10);
+      const right = parseInt(strStone.slice(mid), 10);
+      val = solve(left, blinks - 1) + solve(right, blinks - 1);
+    } else {
+      val = solve(stone * 2024, blinks - 1);
     }
 
-    currentInput = newIntput;
-    lengthLignes = currentInput.length;
-
-    console.log(j);
+    memory[`${stone},${blinks}`] = val;
+    return val;
   }
+}
 
-  return currentInput;
-};
+const result25 = input.reduce((sum, stone) => sum + solve(stone, 25), 0);
+const result75 = input.reduce((sum, stone) => sum + solve(stone, 75), 0);
 
-const iterations = 25;
-const result = processInput(input, iterations);
-
-console.log("Final length:", result.length);
+console.log(result25);
+console.log(result75);
