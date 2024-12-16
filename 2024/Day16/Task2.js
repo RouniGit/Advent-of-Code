@@ -18,15 +18,9 @@ const chemin = (input) => {
 
   input.forEach((row, y) =>
     row.forEach((value, x) => {
-      if (value == "#") {
-        return;
-      }
-      if (value == "S") {
-        startPosition = [x, y, 0];
-      }
-      if (value == "E") {
-        endPosition = [x, y];
-      }
+      if (value == "#") return;
+      if (value == "S") startPosition = [x, y, 0];
+      if (value == "E") endPosition = [x, y];
       input[y][x] = ".";
     })
   );
@@ -52,36 +46,16 @@ const chemin = (input) => {
 
       let currentKey = current.position.join("|");
 
-      if (seenPositions[currentKey] !== undefined && seenPositions[currentKey] < current.cost) {
-        continue;
-      }
+      if (current.cost > minCost) continue;
+
+      if (seenPositions[currentKey] !== undefined && seenPositions[currentKey] < current.cost) continue;
+
       seenPositions[currentKey] = current.cost;
 
-      if (current.cost > minCost) {
-        continue;
-      }
-
-      let currentDirection = DIRECTIONS[current.position[2]];
-
       DIRECTIONS.forEach((direction, dirId) => {
-        if (
-          (direction[0] === -currentDirection[0] && direction[1] === -currentDirection[1]) ||
-          (currentDirection[0] === -direction[0] && currentDirection[1] === -direction[1])
-        ) {
-          return;
-        }
-
         let newPosition = [current.position[0] + direction[0], current.position[1] + direction[1], dirId];
 
-        if (
-          newPosition[1] < 0 ||
-          newPosition[1] >= input.length ||
-          newPosition[0] < 0 ||
-          newPosition[0] >= input[0].length ||
-          input[newPosition[1]][newPosition[0]] == "#"
-        ) {
-          return;
-        }
+        if (input[newPosition[1]][newPosition[0]] == "#") return;
 
         stack.push({
           path: [...current.path],
@@ -97,7 +71,7 @@ const chemin = (input) => {
   let [minPaths] = findAllMinPaths(startPosition, endPosition);
 
   let uniquePositions = {};
-  minPaths.forEach((path) => path.forEach((position) => (uniquePositions[position] = uniquePositions[position]? uniquePositions[position] +1 : 1)));
+  minPaths.forEach((path) => path.forEach((position) => (uniquePositions[position] = uniquePositions[position] ? uniquePositions[position] + 1 : 1)));
   console.log(Object.keys(uniquePositions).length);
 };
 

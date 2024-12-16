@@ -1,3 +1,4 @@
+const { Console } = require("console");
 const fs = require("fs");
 
 const input = fs
@@ -8,6 +9,10 @@ const input = fs
 
 const isInBoundary = (i, j) => {
   return i >= 0 && i < lengthLignes && j >= 0 && j < lengthColonnes;
+};
+
+String.prototype.replaceAt = function (index, replacement) {
+  return this.substring(0, index) + replacement + this.substring(index + replacement.length);
 };
 
 const lengthLignes = input.length;
@@ -30,45 +35,31 @@ const DIRECTIONS = [
   { dx: 0, dy: 1, dir: "E" },
   { dx: 0, dy: -1, dir: "W" },
 ];
-
+let memoir = [];
 let reponse = [];
-let visited = new Map();
 
-const chemin = (startX, startY) => {
-  let queue = [[startX, startY, 0, "", 0]];
-
-  while (queue.length > 0) {
-    const [x, y, steps, direction, changements] = queue.shift();
-
-    const key = `${x},${y}`;
-    if (visited.has(key) && visited.get(key) <= steps) {
-      continue;
-    }
-    visited.set(key, steps);
+const chemin = (i, j, steps, direction, changement, memo) => {
+  if (memo.some((coord) => coord[0] === i && coord[1] === j && coord[2] <= steps)) {
+  } else {
+    memo.push([i, j, steps]);
 
     for (const { dx, dy, dir } of DIRECTIONS) {
-      const ni = x + dx;
-      const nj = y + dy;
-
-      if (!isInBoundary(ni, nj)) {
-        continue;
-      }
+      const ni = i + dx;
+      const nj = j + dy;
 
       if (input[ni][nj] === "E") {
-        reponse.push(steps + 1 + changements * 1000);
-        continue;
+        reponse.push(steps + 1 + changement * 1000);
       }
 
-      if (input[ni][nj] === ".") {
-        let newChangement = direction !== dir ? changements + 1 : changements;
-        queue.push([ni, nj, steps + 1, dir, newChangement]);
+      if (isInBoundary(ni, nj) && input[ni][nj] === ".") {
+        let newChangement = direction !== dir ? changement + 1 : changement;
+        chemin(ni, nj, steps + 1, dir, newChangement, memo);
       }
     }
   }
 };
 
-chemin(startCoordinates[0], startCoordinates[1]);
-
+chemin(startCoordinates[0], startCoordinates[1], 0, "E", 0, memoir);
 if (reponse.length > 0) {
   console.log(Math.min(...reponse));
 } else {
