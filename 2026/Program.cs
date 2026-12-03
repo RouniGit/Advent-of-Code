@@ -1,4 +1,5 @@
-﻿using System.Reflection;
+﻿using System.Diagnostics;
+using System.Reflection;
 using AoC2026.Days;
 
 string dayArg = args.Length > 0
@@ -21,4 +22,11 @@ if (targetDay == null)
 }
 
 Console.WriteLine($"--- Exécution de {targetDay.Name} ---");
+
+long start = Stopwatch.GetTimestamp();
 targetDay.GetMethod("Solve")?.Invoke(null, null);
+TimeSpan elapsed = Stopwatch.GetElapsedTime(start);
+
+Console.WriteLine($"--- Terminé en {elapsed.TotalMilliseconds:F3} ms ---");
+
+// dotnet run #numéro (ex: dotnet run 01)
