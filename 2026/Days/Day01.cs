@@ -8,8 +8,10 @@ public class Day01 : IDay
         // sépare par lignes
         string[] lines = File.ReadAllLines("Inputs/day01.txt");
 
-        // met tout dans une ligne
+        // recupère tout le texte
         string rawText = File.ReadAllText("Inputs/day01.txt");
+        // met tout dans une ligne
+        string oneLine = rawText.Replace("\r\n", " ").Replace("\n", " ");
 
         // affiche les 5 premières lignes
         // Console.WriteLine($"Les 5 premières lignes :\n{string.Join("\n", lines[..5])}");
